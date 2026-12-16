@@ -1,0 +1,17 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "ai-dev-harness"
+version = "0.1.0"
+description = "A small, evidence-based workflow around native coding agents"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+harness = "ai_dev_harness.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ai_dev_harness"]
