@@ -34,6 +34,16 @@ class SnapshotTests(unittest.TestCase):
         (self.root / "cache" / "test.log").write_text("result")
         self.assertEqual(before, self.digest())
 
+    def test_symlink_checkout_root_matches_resolved_snapshot(self):
+        alias = self.root.parent / (self.root.name + "-alias")
+        alias.symlink_to(self.root, target_is_directory=True)
+        self.addCleanup(alias.unlink)
+        before = snapshot(alias)
+        self.assertEqual(before, snapshot(self.root))
+        (self.root / "source.py").write_text("value = 2\n")
+        self.assertNotEqual(before, snapshot(alias))
+        self.assertEqual(snapshot(alias), snapshot(self.root))
+
     def test_tracked_deletion_and_staging_invalidate(self):
         before = self.digest()
         subprocess.run(["git", "-C", str(self.root), "add", "source.py"], check=True)

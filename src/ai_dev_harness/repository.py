@@ -31,7 +31,7 @@ def require_root(root: Path) -> Path:
 
 
 def snapshot(root: Path) -> dict:
-    require_root(root)
+    root = require_root(root)
     staged = git(root, "ls-files", "--stage", "-z")
     if any(entry.startswith(b"160000 ") for entry in staged.split(b"\0")):
         raise HarnessError("Git submodules are not supported by content verification yet")
